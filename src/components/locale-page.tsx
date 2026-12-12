@@ -5,6 +5,8 @@ import { JsonLd, breadcrumbLd } from "@/components/json-ld";
 import { guidesFor } from "@/lib/locale-guides";
 import { HOME_LANGUAGES, LOCALES, type LocalePage } from "@/lib/locales";
 import { SITE_URL } from "@/lib/site";
+import { RichText } from "@/components/rich-text";
+import { stripLinks } from "@/lib/rich-text";
 
 export function localeMetadata(l: LocalePage): Metadata {
   return {
@@ -24,7 +26,7 @@ export function LocaleHome({ l }: { l: LocalePage }) {
           breadcrumbLd([{ name: "Home", url: SITE_URL }, { name: l.breadcrumb, url: `${SITE_URL}/${l.code}` }]),
           { "@type": "WebApplication", name: "ReelSave", url: `${SITE_URL}/${l.code}`, inLanguage: l.code, applicationCategory: "MultimediaApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
           { "@type": "HowTo", name: l.stepsTitle, inLanguage: l.code, step: l.steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.t, text: s.d })) },
-          { "@type": "FAQPage", inLanguage: l.code, mainEntity: l.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+          { "@type": "FAQPage", inLanguage: l.code, mainEntity: l.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: stripLinks(f.a) } })) },
         ]}
       />
       <section className="px-4 pb-14 pt-14 text-center sm:pt-20">
@@ -53,7 +55,7 @@ export function LocaleHome({ l }: { l: LocalePage }) {
         {l.sections.map((s) => (
           <section key={s.h}>
             <h2 className="text-2xl font-bold text-slate-900">{s.h}</h2>
-            <p className="mt-3 leading-relaxed">{s.p}</p>
+            <p className="mt-3 leading-relaxed"><RichText text={s.p} /></p>
           </section>
         ))}
         <section>

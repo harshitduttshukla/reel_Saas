@@ -97,7 +97,8 @@ export function Downloader({ lang = "en" }: { lang?: string }) {
         </div>
       </form>
 
-      <div aria-live="polite">
+      <div aria-live="polite" aria-busy={loading}>
+        {loading && <p className="sr-only">{t.processing}</p>}
         {error && (
           <p id="reel-error" role="alert" className="mt-4 flex items-start gap-2 rounded-xl bg-red-50 p-3 text-left text-sm text-red-700 ring-1 ring-red-200">
             <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden /> {error}

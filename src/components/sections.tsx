@@ -27,7 +27,7 @@ export function HowToSection() {
             <li key={step.title} className="rounded-2xl bg-white p-6 ring-1 ring-slate-200">
               <div className="mb-4 flex items-center gap-3">
                 <span className="ig-gradient grid size-10 place-items-center rounded-xl text-white"><Icon className="size-5" aria-hidden /></span>
-                <span className="text-sm font-semibold text-slate-400">Step {i + 1}</span>
+                <span className="text-sm font-semibold text-slate-500">Step {i + 1}</span>
               </div>
               <h3 className="font-semibold">{step.title}</h3>
               <p className="mt-1.5 text-sm text-slate-600">{step.text}</p>
@@ -45,8 +45,8 @@ const FEATURES = [
   { icon: Lock, title: "No sign-up", text: "No account, no login, no app to install." },
   { icon: EyeOff, title: "Privacy first", text: "No database. Your links and downloads are never stored." },
   { icon: ShieldCheck, title: "Safe by design", text: "Strict link validation and server-side checks on every request." },
-  { icon: Ban, title: "No watermark added", text: "You get the Reel exactly as Instagram serves it, in original quality, with audio." },
-  { icon: Download, title: "Auto download on paste", text: "Paste a Reel link and the check starts instantly. No extra clicks." },
+  { icon: Ban, title: "No watermark added", text: "ReelSave adds no logo or watermark. You get the MP4 with its audio track, as Instagram serves it." },
+  { icon: Download, title: "Auto check on paste", text: "Paste a Reel link and the check starts instantly. No extra clicks." },
 ];
 
 export function FeaturesSection() {
@@ -134,19 +134,57 @@ export function GuidesSection() {
   );
 }
 
+const linkCls = "font-medium text-brand-600 underline decoration-brand-600/30 underline-offset-2 hover:decoration-brand-600";
+
 export function AboutSection() {
   return (
     <section id="about" aria-labelledby="about-title" className="scroll-mt-20 bg-white px-4 py-16">
       <div className="mx-auto max-w-3xl space-y-4 text-slate-700">
         <h2 id="about-title" className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Free Instagram Reels Downloader Online</h2>
         <p>
-          ReelSave is a free online Instagram Reels downloader. It saves a public Reel as an MP4 video file in its original
-          quality, straight from your browser. There is no app to install, no account to create and no browser extension to add.
+          ReelSave is a free online Reel saver. Paste the link of a public Instagram Reel and it gives you the video as an
+          MP4 file you can keep on your phone or computer. There&apos;s no app to install, no account to create and no
+          browser extension to add.
         </p>
-        <h3 className="pt-2 text-lg font-semibold text-slate-900">Save Reels in original quality</h3>
+        <h3 className="pt-2 text-lg font-semibold text-slate-900">Download Instagram Reels with audio</h3>
         <p>
-          We deliver the same video file Instagram serves, so the resolution and audio are not re-compressed. The download
-          is a standard MP4 that plays on phones, computers, smart TVs and in video editors.
+          The MP4 includes the audio track Instagram plays for that Reel: music, voice-over or original sound. If Instagram
+          has muted or removed a song, the file will be silent too. Our guide to{" "}
+          <Link href="/blog/save-instagram-reels-with-music" className={linkCls}>saving Reels with music</Link> explains how
+          to keep the sound and what to do when there isn&apos;t any.
+        </p>
+        <h3 className="pt-2 text-lg font-semibold text-slate-900">Video quality</h3>
+        <p>
+          ReelSave saves the MP4 file Instagram serves for playback and doesn&apos;t re-compress it. The resolution depends
+          on how the Reel was uploaded and on the versions Instagram provides. It isn&apos;t always the highest one Instagram
+          stores, so we don&apos;t promise 1080p or 4K.
+        </p>
+        <h3 className="pt-2 text-lg font-semibold text-slate-900">Save Reels to your phone gallery</h3>
+        <p>
+          On Android, the video lands in Downloads and shows up in Gallery or Google Photos. On iPhone, Safari saves it to
+          the Files app, and Share › Save Video moves it to Photos. Step-by-step guides:{" "}
+          <Link href="/download-instagram-reels-android" className={linkCls}>Android</Link>,{" "}
+          <Link href="/download-instagram-reels-iphone" className={linkCls}>iPhone</Link> and, in Hindi,{" "}
+          <Link href="/hi/reel-gallery-me-kaise-save-kare" className={linkCls}>Reel gallery me kaise save kare</Link>.
+        </p>
+        <h3 className="pt-2 text-lg font-semibold text-slate-900">No watermark added by ReelSave</h3>
+        <p>
+          We don&apos;t add a logo or watermark. Instagram&apos;s own Download option stamps its logo and the creator&apos;s
+          username on the video; the file ReelSave saves doesn&apos;t have that overlay. Anything that is already part of the
+          video stays. More in our guide to{" "}
+          <Link href="/blog/download-instagram-reels-without-watermark" className={linkCls}>downloading Reels without a watermark</Link>.
+        </p>
+        <h3 className="pt-2 text-lg font-semibold text-slate-900">Works in your browser</h3>
+        <p>
+          ReelSave runs in Chrome, Safari, Firefox, Edge and Samsung Internet on Android, iPhone, Windows, Mac and
+          Chromebook. On a computer, see{" "}
+          <Link href="/download-instagram-reels-pc" className={linkCls}>how to download Reels on PC and Mac</Link>.
+        </p>
+        <h3 className="pt-2 text-lg font-semibold text-slate-900">Back up your own Reels</h3>
+        <p>
+          Creators can{" "}
+          <Link href="/blog/download-your-own-instagram-reels" className={linkCls}>download their own Reels</Link> to keep a
+          backup or post them on other platforms.
         </p>
         <h3 className="pt-2 text-lg font-semibold text-slate-900">Built for Reels links</h3>
         <p>

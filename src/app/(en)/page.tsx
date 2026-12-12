@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const jsonLd = [
   { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/logo.svg` },
   { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: SITE_NAME, description: SITE_DESCRIPTION, publisher: { "@id": `${SITE_URL}/#org` } },
-  { "@type": "WebApplication", name: "Instagram Reels Downloader", url: SITE_URL, applicationCategory: "MultimediaApplication", operatingSystem: "Any", browserRequirements: "Requires a modern web browser", isAccessibleForFree: true, publisher: { "@id": `${SITE_URL}/#org` } },
+  { "@type": "WebApplication", name: "Instagram Reels Downloader", url: SITE_URL, description: SITE_DESCRIPTION, applicationCategory: "MultimediaApplication", operatingSystem: "Any", browserRequirements: "Requires a modern web browser", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@id": `${SITE_URL}/#org` } },
   { "@type": "HowTo", name: "How to Download Instagram Reels", step: HOW_TO_STEPS.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.title, text: s.text })) },
   { "@type": "FAQPage", mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
 ];
@@ -31,10 +31,15 @@ export default function HomePage() {
           Instagram <span className="ig-text">Reels</span> Downloader
         </h1>
         <p className="mx-auto mt-4 mb-8 max-w-xl text-base text-slate-600 sm:text-lg">
-          Download Instagram Reels videos quickly and easily. Paste a public Reel link below to get started.
+          Paste a public Instagram Reel link to download the video as an MP4 file.
         </p>
         <Downloader />
-        <p className="mt-5 text-sm text-slate-500">
+        <ul aria-label="ReelSave basics" className="mx-auto mt-5 flex max-w-2xl flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-slate-600">
+          {["Free to use", "No login", "No app to install", "No watermark added by ReelSave"].map((b) => (
+            <li key={b} className="flex items-center gap-1.5"><span aria-hidden className="size-1.5 rounded-full bg-emerald-600" />{b}</li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm text-slate-500">
           हिंदी में पढ़ें:{" "}
           <Link href="/hi" className="font-medium text-brand-600 hover:underline">Instagram Reel Download Kaise Kare?</Link>
         </p>

@@ -8,6 +8,8 @@ export interface Guide {
   steps: { title: string; text: string }[];
   tips: string[];
   faqs: { q: string; a: string }[];
+  /** Last substantive content change (sitemap lastModified). */
+  updated?: string;
 }
 
 export const GUIDES: Guide[] = [

@@ -35,7 +35,7 @@ export function VideoResult({ media, lang = "en" }: { media: InspectSuccess["dat
           {state === "loading" ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Download className="size-5" aria-hidden />}
           {state === "loading" ? t.downloading : t.downloadVideo}
         </button>
-        {state === "done" && <p className="flex items-center gap-1.5 text-sm text-emerald-700"><CheckCircle2 className="size-4" aria-hidden /> {t.started}</p>}
+        {state === "done" && <p role="status" className="flex items-center gap-1.5 text-sm text-emerald-700"><CheckCircle2 className="size-4" aria-hidden /> {t.started}</p>}
         {error && <p role="alert" className="flex items-center gap-1.5 text-sm text-red-700"><AlertCircle className="size-4" aria-hidden /> {error}</p>}
       </div>
     </section>

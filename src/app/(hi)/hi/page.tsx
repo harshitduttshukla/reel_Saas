@@ -5,6 +5,7 @@ import { JsonLd, breadcrumbLd } from "@/components/json-ld";
 import { HOME_LANGUAGES } from "@/lib/locales";
 import { SITE_URL } from "@/lib/site";
 import { HINGLISH_GUIDES } from "@/lib/hinglish-guides";
+import { RichText } from "@/components/rich-text";
 
 const TITLE = "Instagram Reels Download Kaise Kare? 3 Aasan Tarike";
 const DESC =
@@ -20,7 +21,6 @@ export const metadata: Metadata = {
     "instagram reel download",
     "reel video download",
     "instagram video download kaise kare",
-    "reel gallery me kaise save kare",
     "इंस्टाग्राम रील डाउनलोड",
     "instagram reels download kaise karen",
     "instagram reels video download kaise kare",
@@ -53,7 +53,7 @@ const METHODS = [
   {
     h: "तरीका 2: ReelSave website से (बिना ऐप, बिना वॉटरमार्क)",
     steps: ["Reel पर Share (✈️) › “Copy link” दबाएँ।", "ऊपर दिए बॉक्स में लिंक पेस्ट करें।", "“Download Video” दबाएँ – रील MP4 में गैलरी में सेव हो जाएगी।"],
-    note: "Fayda: har public reel par chalta hai, original quality, poora music/audio, koi watermark nahi, koi app ya login nahi.",
+    note: "Fayda: har public reel par chalta hai, video dobara compress nahi hota, Instagram wali awaaz sath aati hai, ReelSave koi watermark nahi lagata, koi app ya login nahi.",
   },
   {
     h: "तरीका 3: Screen recording से",
@@ -79,7 +79,8 @@ const SECTIONS: { h: string; p: string[] }[] = [
   {
     h: "Reel gallery me kaise save kare?",
     p: [
-      "Instagram ka bookmark (Save) button reel ko sirf app ke andar save karta hai – phone ki gallery me nahi. Gallery me rakhne ke liye reel ko MP4 file ke roop me download karna padta hai, jo ReelSave se ek click me ho jata hai.",
+      "Instagram ka bookmark (Save) button reel ko sirf app ke andar save karta hai – phone ki gallery me nahi. Gallery me rakhne ke liye reel ko MP4 file ke roop me download karein: Android me woh seedha Gallery me dikhti hai, iPhone me Files › Downloads se “Save Video” karna hota hai.",
+      "Poora tarika, music ke sath save karna aur “reel gallery me nahi dikh rahi” jaisi problems: [Instagram Reel gallery me kaise save kare](/hi/reel-gallery-me-kaise-save-kare).",
     ],
   },
   {
@@ -91,7 +92,7 @@ const SECTIONS: { h: string; p: string[] }[] = [
   {
     h: "Gaane / audio ke sath reel kaise download kare?",
     p: [
-      "ReelSave se download ki gayi reel me original music aur awaaz dono hoti hai. Screen recording me aksar awaaz nahi aati – isliye download karna behtar hai.",
+      "ReelSave se download ki gayi reel me wahi music aur awaaz hoti hai jo Instagram us reel me chalata hai. Agar Instagram ne gaana mute ya hata diya hai, to download me bhi awaaz nahi hogi. Screen recording me aksar andar ki awaaz record nahi hoti – isliye download karna behtar hai.",
     ],
   },
   {
@@ -105,7 +106,7 @@ const SECTIONS: { h: string; p: string[] }[] = [
 const FAQS = [
   { q: "Kya ReelSave free hai?", a: "Haan, ReelSave poori tarah free hai. Koi sign-up, subscription ya app nahi chahiye." },
   { q: "Kya Instagram login karna padega?", a: "Nahi. Hum kabhi aapka Instagram username ya password nahi maangte. Bas reel ka link paste karein." },
-  { q: "Video ki quality kaisi hogi?", a: "Aapko wahi original MP4 file milti hai jo Instagram dikhata hai – music aur awaaz ke sath, bina compression ke." },
+  { q: "Video ki quality kaisi hogi?", a: "Aapko wahi MP4 file milti hai jo Instagram video chalane ke liye deta hai, uski awaaz ke sath – ReelSave use dobara compress nahi karta. Resolution original upload par depend karta hai, isliye 1080p ki guarantee nahi hai." },
   { q: "Private account ki reel download ho sakti hai?", a: "Nahi. Sirf public reels download hoti hain. Private reels ko kabhi access nahi kiya jata." },
   { q: "Download ki hui reel kahan milegi?", a: "Android me Downloads folder aur Gallery me. iPhone me Files › Downloads me – wahan se Share › Save Video karke Photos me rakhein." },
   { q: "Reel download nahi ho rahi, kya karein?", a: "Check karein ki link me /reel/ ho, account public ho aur reel delete na hui ho. Internet badal kar (WiFi / mobile data) dobara try karein." },
@@ -184,7 +185,7 @@ export default function HindiPage() {
         {SECTIONS.map((s) => (
           <section key={s.h}>
             <h2 className="text-2xl font-bold text-slate-900">{s.h}</h2>
-            {s.p.map((p) => <p key={p} className="mt-3 leading-relaxed">{p}</p>)}
+            {s.p.map((p) => <p key={p} className="mt-3 leading-relaxed"><RichText text={p} /></p>)}
           </section>
         ))}
 
@@ -192,7 +193,7 @@ export default function HindiPage() {
           <h2 className="text-2xl font-bold text-slate-900">ReelSave kyun use karein?</h2>
           <ul className="mt-4 list-disc space-y-2 pl-6">
             <li>100% free – koi app ya login nahi</li>
-            <li>Original quality MP4, music aur awaaz ke sath</li>
+            <li>MP4 video, Instagram wali awaaz ke sath – dobara compress nahi</li>
             <li>Hamari taraf se koi watermark nahi</li>
             <li>Android, iPhone, PC aur Mac – sab par chalta hai</li>
             <li>Aapke link ya video kabhi save nahi kiye jate</li>

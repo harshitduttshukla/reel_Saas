@@ -6,6 +6,9 @@ import { Downloader } from "@/components/downloader";
 import { JsonLd, breadcrumbLd } from "@/components/json-ld";
 import { HINGLISH_GUIDES, getHinglishGuide } from "@/lib/hinglish-guides";
 import { SITE_URL } from "@/lib/site";
+import { LANGUAGE_NAMES, hreflangFor } from "@/lib/hreflang";
+import { RichText } from "@/components/rich-text";
+import { stripLinks } from "@/lib/rich-text";
 import { GUIDES } from "@/lib/guides";
 import { POSTS } from "@/lib/blog";
 
@@ -22,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: g.metaTitle },
     description: g.description,
     keywords: g.keywords,
-    alternates: { canonical: path, languages: g.enPath ? { hi: path, en: g.enPath } : undefined },
+    alternates: { canonical: path, languages: hreflangFor(path) },
     openGraph: { title: g.metaTitle, description: g.description, url: path, locale: "hi_IN", type: "article" },
     twitter: { title: g.metaTitle, description: g.description },
   };
@@ -33,6 +36,7 @@ export default async function HinglishGuidePage({ params }: Props) {
   if (!g) notFound();
   const url = `${SITE_URL}/hi/${g.slug}`;
   const others = HINGLISH_GUIDES.filter((o) => o.slug !== g.slug);
+  const translations = Object.entries(hreflangFor(`/hi/${g.slug}`) ?? {}).filter(([k]) => k !== "hi" && k !== "x-default");
 
   return (
     <article className="px-4 py-10">
@@ -40,7 +44,7 @@ export default async function HinglishGuidePage({ params }: Props) {
         data={[
           breadcrumbLd([{ name: "Home", url: SITE_URL }, { name: "Reel Download Kaise Kare", url: `${SITE_URL}/hi` }, { name: g.title, url }]),
           { "@type": "HowTo", name: g.title, inLanguage: "hi", description: g.description, step: g.steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.t, text: s.d })) },
-          { "@type": "FAQPage", inLanguage: "hi", mainEntity: g.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+          { "@type": "FAQPage", inLanguage: "hi", mainEntity: g.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: stripLinks(f.a) } })) },
         ]}
       />
       <div className="mx-auto max-w-3xl">
@@ -50,7 +54,7 @@ export default async function HinglishGuidePage({ params }: Props) {
           <Link href="/hi" className="hover:text-slate-900">Reel Download Kaise Kare</Link>
         </nav>
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{g.title}</h1>
-        <p className="mt-4 text-lg text-slate-700">{g.intro}</p>
+        <p className="mt-4 text-lg leading-relaxed text-slate-700"><RichText text={g.intro} /></p>
       </div>
 
       <div className="my-10"><Downloader lang="hi" /></div>
@@ -70,7 +74,7 @@ export default async function HinglishGuidePage({ params }: Props) {
         {g.sections.map((s) => (
           <section key={s.h}>
             <h2 className="text-2xl font-bold text-slate-900">{s.h}</h2>
-            {s.p.map((p) => <p key={p} className="mt-3 leading-relaxed">{p}</p>)}
+            {s.p.map((p) => <p key={p} className="mt-3 leading-relaxed"><RichText text={p} /></p>)}
           </section>
         ))}
         <section>
@@ -88,6 +92,14 @@ export default async function HinglishGuidePage({ params }: Props) {
             {POSTS.map((b) => <li key={b.slug}><Link href={`/blog/${b.slug}`} className="text-brand-600 hover:underline">{b.title}</Link></li>)}
             <li><Link href="/" className="text-brand-600 hover:underline">Instagram Reels Downloader</Link></li>
           </ul>
+          {translations.length > 0 && (
+            <>
+              <h2 className="mt-6 font-semibold text-slate-900">Dusri bhashaon me</h2>
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                {translations.map(([code, href]) => <li key={code}><Link href={href} hrefLang={code} className="text-brand-600 hover:underline">{LANGUAGE_NAMES[code] ?? code}</Link></li>)}
+              </ul>
+            </>
+          )}
         </aside>
       </div>
     </article>

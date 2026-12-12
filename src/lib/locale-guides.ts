@@ -11,6 +11,8 @@ export interface LocaleGuide {
   steps: string[];
   tips: { h: string; p: string }[];
   faqs: { q: string; a: string }[];
+  /** Last substantive content change (sitemap lastModified). */
+  updated?: string;
 }
 
 const g = (lang: string, topic: Topic, slug: string, rest: Omit<LocaleGuide, "lang" | "topic" | "slug">): LocaleGuide => ({ lang, topic, slug, ...rest });
@@ -30,7 +32,7 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
     faqs: [
       { q: "¿Funciona en iPad?", a: "Sí, los pasos son los mismos en iPad con Safari." },
       { q: "¿Necesito una app de terceros?", a: "No. Solo Safari y la app Archivos, que vienen con el iPhone." },
-      { q: "¿El vídeo se guarda con sonido?", a: "Sí, conservas la música y el audio originales." },
+      { q: "¿El vídeo se guarda con sonido?", a: "Sí, si Instagram reproduce el Reel con sonido. Si Instagram silenció o retiró una canción, la descarga tampoco la tendrá." },
     ],
   }),
   g("es", "android", "descargar-reels-instagram-android", {
@@ -51,7 +53,7 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
   }),
   g("es", "watermark", "descargar-reels-sin-marca-de-agua", {
     title: "Descargar Reels de Instagram Sin Marca de Agua",
-    description: "Cómo descargar Reels de Instagram sin marca de agua ni logo, en calidad original y con audio. Gratis y sin app.",
+    description: "Cómo descargar Reels de Instagram sin la marca de agua que añade Instagram, con audio y sin recomprimir. Gratis y sin app.",
     keywords: ["descargar reels sin marca de agua", "reels sin marca de agua", "descargar reels sin logo", "quitar marca de agua reels"],
     intro: "La opción «Descargar» de Instagram añade su logo y el @usuario sobre el vídeo. Con ReelSave obtienes el archivo original, limpio.",
     steps: ["Copia el enlace del Reel desde Compartir (✈️).", "Pégalo en ReelSave.", "Toca «Descargar vídeo»: obtienes el MP4 original, sin marcas añadidas."],
@@ -60,9 +62,9 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
       { h: "Mejor que recortar o difuminar", p: "Recortar o difuminar la marca baja la calidad. Descargar el original es más limpio." },
     ],
     faqs: [
-      { q: "¿Es legal?", a: "Descargar para uso personal o tu propio contenido es habitual; republicar contenido ajeno requiere permiso." },
-      { q: "¿Pierde calidad?", a: "No, es el mismo archivo que reproduce Instagram." },
-      { q: "¿Mantiene la música?", a: "Sí, el audio original se conserva." },
+      { q: "¿Es legal?", a: "Depende del contenido y de las leyes de tu país. Descarga solo tu propio contenido o Reels que tengas permiso para guardar, y pide permiso antes de republicar." },
+      { q: "¿Pierde calidad?", a: "ReelSave no recomprime el vídeo: guarda el MP4 que Instagram sirve para reproducirlo. La resolución depende de la subida original y no siempre es la más alta." },
+      { q: "¿Mantiene la música?", a: "Sí, si Instagram reproduce el Reel con música. Una canción silenciada por Instagram no se puede recuperar." },
     ],
   }),
 
@@ -80,7 +82,7 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
     faqs: [
       { q: "Funktioniert das auch auf dem iPad?", a: "Ja, die Schritte sind identisch." },
       { q: "Brauche ich eine Drittanbieter-App?", a: "Nein, nur Safari und die Dateien-App." },
-      { q: "Ist der Ton dabei?", a: "Ja, Musik und Originalton bleiben erhalten." },
+      { q: "Ist der Ton dabei?", a: "Ja, wenn Instagram das Reel mit Ton abspielt. Hat Instagram einen Song stummgeschaltet oder entfernt, fehlt er auch im Download." },
     ],
   }),
   g("de", "android", "instagram-reels-android-herunterladen", {
@@ -100,38 +102,45 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
     ],
   }),
   g("de", "watermark", "instagram-reels-ohne-wasserzeichen", {
-    title: "Instagram Reels Ohne Wasserzeichen Herunterladen",
-    description: "Instagram Reels ohne Wasserzeichen und Logo herunterladen – in Originalqualität mit Ton. Kostenlos und ohne App.",
-    keywords: ["instagram reels ohne wasserzeichen", "reels ohne wasserzeichen herunterladen", "instagram video ohne logo", "wasserzeichen entfernen reels"],
-    intro: "Der eingebaute Download von Instagram blendet Logo und @Benutzernamen ein. ReelSave liefert dir die saubere Originaldatei.",
-    steps: ["Reel-Link über Teilen (✈️) kopieren.", "In ReelSave einfügen.", "„Video herunterladen“ tippen – du erhältst die Original-MP4 ohne zusätzliche Markierung."],
+    title: "Instagram Reels & Videos ohne Wasserzeichen herunterladen",
+    description: "Instagram Reels und Videos ohne das Wasserzeichen herunterladen, das Instagram beim eigenen Download einblendet – mit Ton, ohne Neukomprimierung. Kostenlos, ohne App.",
+    keywords: ["instagram reel download ohne wasserzeichen", "instagram reel downloader ohne wasserzeichen", "instagram video download ohne wasserzeichen", "instagram videos downloaden ohne wasserzeichen", "reels ohne wasserzeichen herunterladen"],
+    intro: "Wenn du ein Reel über Instagrams eigene Download-Funktion speicherst, blendet Instagram sein Logo und den @Benutzernamen ins Video ein. Mit ReelSave speicherst du stattdessen das Video, das Instagram in der App abspielt – ohne diese Einblendung und ohne ein Wasserzeichen von uns.",
+    steps: ["Reel-Link über Teilen (✈️) › „Link kopieren“ kopieren.", "Link in [ReelSave](/de) einfügen – die Prüfung startet automatisch.", "„Video herunterladen“ tippen. Die MP4-Datei wird ohne zusätzliches Wasserzeichen gespeichert."],
     tips: [
-      { h: "Warum setzt Instagram ein Wasserzeichen?", p: "Zum Schutz der Urheber beim Weiterverbreiten. Fremde Reels nur mit Erlaubnis und Quellenangabe nutzen." },
-      { h: "Besser als Zuschneiden", p: "Zuschneiden oder Verwischen kostet Qualität – die Originaldatei ist sauberer." },
+      { h: "Instagram Video ohne Wasserzeichen herunterladen", p: "Fast alle Videos auf Instagram sind heute Reels. Enthält der Link /reel/ oder /reels/, funktioniert er mit ReelSave genauso. Fotos, Beiträge mit /p/, Storys und Live-Videos werden nicht unterstützt." },
+      { h: "Warum setzt Instagram ein Wasserzeichen?", p: "Damit Urheber beim Weiterverbreiten sichtbar bleiben. Fremde Reels daher nur mit Erlaubnis und Quellenangabe nutzen." },
+      { h: "Was ist mit Wasserzeichen im Video selbst?", p: "Hat der Creator seinen Namen oder ein Logo direkt ins Video gesetzt – oder stammt das Reel von TikTok –, ist das Teil des Bildes und bleibt erhalten. ReelSave bearbeitet keine Videos und entfernt keine vorhandenen Wasserzeichen." },
+      { h: "Qualität und Ton", p: "Du bekommst die MP4-Datei, die Instagram zum Abspielen ausliefert, mit Tonspur und ohne Neukomprimierung. Die Auflösung hängt vom Upload ab; 1080p oder 4K können wir nicht garantieren." },
+      { h: "Auf dem Handy speichern", p: "Anleitungen für das [iPhone](/de/instagram-reels-iphone-speichern) und für [Android](/de/instagram-reels-android-herunterladen)." },
     ],
     faqs: [
-      { q: "Ist das legal?", a: "Für private Nutzung und eigene Inhalte üblich; fremde Inhalte neu zu posten braucht Erlaubnis." },
-      { q: "Verliert das Video Qualität?", a: "Nein, es ist dieselbe Datei, die Instagram abspielt." },
-      { q: "Bleibt die Musik erhalten?", a: "Ja, der Originalton bleibt." },
+      { q: "Ist das legal?", a: "Das hängt vom Inhalt und vom Recht deines Landes ab. Lade nur eigene Inhalte oder Reels herunter, für die du eine Erlaubnis hast, und frag vor dem erneuten Posten." },
+      { q: "Verliert das Video Qualität?", a: "ReelSave komprimiert nicht neu, sondern speichert die MP4, die Instagram zum Abspielen ausliefert. Die Auflösung hängt vom Upload ab und ist nicht immer die höchste." },
+      { q: "Bleibt die Musik erhalten?", a: "Ja, sofern Instagram das Reel mit Musik abspielt. Von Instagram stummgeschaltete Musik lässt sich nicht wiederherstellen." },
     ],
+    updated: "2026-12-12",
   }),
 
   // ───────── 日本語 ─────────
   g("ja", "iphone", "insta-reel-hozon-iphone", {
-    title: "iPhoneでインスタのリールを保存する方法（写真アプリに保存）",
-    description: "iPhoneでインスタのリール動画を写真アプリに保存する手順。無料・音声付き・アプリ不要。",
-    keywords: ["インスタ リール 保存 iphone", "iphone リール 保存 方法", "インスタ 動画 保存 iphone", "リール カメラロール 保存"],
-    intro: "iPhoneならアプリは不要です。Safariでリールをダウンロードし、2タップで写真アプリ（カメラロール）に移せます。",
+    title: "iPhoneでインスタのリール・動画をカメラロールに保存する方法",
+    description: "iPhoneでインスタのリール（動画）をカメラロール（写真アプリ）に保存する手順。Safariだけで保存でき、アプリ不要・無料。音が入らないときの確認方法も。",
+    keywords: ["インスタ リール カメラロールに保存", "インスタ リール 保存 iphone", "インスタ動画 保存 iphone", "iphone リール 保存 方法"],
+    intro: "iPhoneでインスタのリールや動画を保存するのに、アプリは必要ありません。Safariでリールをダウンロードし、「ファイル」アプリから2タップでカメラロール（写真アプリ）に移せます。",
     steps: ["Instagramでリールを開き、シェア（✈️）›「リンクをコピー」をタップ。", "SafariでReelSaveを開き、リンクを貼り付け。", "「動画を保存」をタップしてダウンロード。", "「ファイル」›「ダウンロード」で動画を開き、共有 ›「ビデオを保存」。", "カメラロールに音声付きで保存されます。"],
     tips: [
       { h: "Safariでダウンロードできない場合", p: "iOSを最新版にしてください。iOS 13以降のSafariにはダウンロード機能があります。アプリ内ブラウザではなくSafariを使いましょう。" },
-      { h: "ホーム画面に追加", p: "Safariの共有 ›「ホーム画面に追加」で、ReelSaveをアプリのように使えます。" },
+      { h: "カメラロールに表示されない場合", p: "「ビデオを保存」をするまでは、動画は「ファイル」›「ダウンロード」にあり、写真アプリには表示されません。ダウンロードが途中で止まった場合は、通信環境を確認してもう一度保存してください。" },
+      { h: "ホーム画面に追加", p: "Safariの共有 ›「ホーム画面に追加」で、ReelSaveをアプリのように使えます。保存方法の全体は[リールの保存方法](/ja)をご覧ください。" },
     ],
     faqs: [
+      { q: "インスタの動画もiPhoneに保存できますか？", a: "Instagramの動画の多くはリールとして投稿されているので、リンクに /reel/ が含まれていれば同じ手順で保存できます。写真・通常の投稿（/p/）・ストーリーズ・ライブには対応していません。" },
       { q: "iPadでも使えますか？", a: "はい、手順は同じです。" },
       { q: "専用アプリは必要？", a: "いいえ。Safariと「ファイル」アプリだけで保存できます。" },
-      { q: "音声も保存されますか？", a: "はい、元の音楽・音声がそのまま残ります。" },
+      { q: "音声も保存されますか？", a: "Instagramがそのリールを音声付きで再生していれば、音声も保存されます。Instagram側で音楽がミュート・削除されている場合は音は入りません。" },
     ],
+    updated: "2026-12-12",
   }),
   g("ja", "android", "insta-reel-hozon-android", {
     title: "Androidでインスタのリールを保存する方法（ギャラリーに保存）",
@@ -151,19 +160,21 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
   }),
   g("ja", "watermark", "insta-reel-hozon-sukashi-nashi", {
     title: "インスタのリールを透かし（ロゴ）なしで保存する方法",
-    description: "インスタのリールをロゴ・ユーザー名の透かしなしで、元の画質・音声付きで保存する方法。無料・アプリ不要。",
-    keywords: ["インスタ リール 保存 透かしなし", "リール ロゴなし 保存", "インスタ 動画 透かし 消す", "リール ウォーターマーク なし"],
-    intro: "Instagram標準の「ダウンロード」ではロゴと@ユーザー名が入ります。ReelSaveなら元の動画ファイルをそのまま保存できます。",
-    steps: ["シェア（✈️）からリールのリンクをコピー。", "ReelSaveに貼り付け。", "「動画を保存」で、透かしを追加しない元のMP4を保存。"],
+    description: "インスタのリールを、Instagram標準の保存で入るロゴ・ユーザー名なしで保存する方法。音声付き・再圧縮なし・無料・アプリ不要。",
+    keywords: ["インスタ リール 保存 透かしなし", "リール ロゴなし 保存", "リール ウォーターマーク なし"],
+    intro: "Instagram標準の「ダウンロード」で保存すると、動画にInstagramのロゴと@ユーザー名が入ります。ReelSaveでは、Instagramがアプリ内で再生している、ロゴの入っていない動画をMP4で保存できます。ReelSave独自の透かしも入りません。",
+    steps: ["シェア（✈️）からリールのリンクをコピー。", "[ReelSave](/ja)に貼り付け。", "「動画を保存」をタップ。透かしを追加せずにMP4で保存されます。"],
     tips: [
       { h: "なぜ透かしが入るの？", p: "再投稿時に投稿者を守るためです。他人のリールを使う場合は許可を取り、クレジットを記載しましょう。" },
-      { h: "トリミングより高画質", p: "透かしを切り取ったりぼかしたりすると画質が落ちます。元ファイルの保存が一番きれいです。" },
+      { h: "動画にもともと入っている透かしは？", p: "投稿者が動画自体に名前やロゴを入れている場合や、TikTokからの転載で透かしが残っている場合は、映像の一部なのでそのまま残ります。ReelSaveは動画の編集や透かしの削除は行いません。" },
+      { h: "トリミングよりきれい", p: "透かしを切り取ったりぼかしたりすると画質が落ちます。ロゴの入っていない動画を保存するほうがきれいです。" },
     ],
     faqs: [
-      { q: "保存すると相手にバレますか？", a: "いいえ。リンクから動画を取得するだけなので通知は届きません。" },
-      { q: "画質は落ちますか？", a: "いいえ。Instagramで再生されるのと同じファイルです。" },
-      { q: "音楽も残りますか？", a: "はい、元の音声が残ります。" },
+      { q: "保存すると相手にバレますか？", a: "ReelSaveはInstagramにログインせず、投稿者に通知を送る仕組みもありません。ただし、Instagram側の仕様についてはReelSaveでは保証できません。" },
+      { q: "画質は落ちますか？", a: "ReelSaveは再圧縮せず、Instagramが再生用に配信しているMP4を保存します。解像度は元の投稿によって異なり、常に最高画質とは限りません。" },
+      { q: "音楽も残りますか？", a: "Instagramで音楽付きで再生されていれば残ります。Instagram側でミュートされた音楽は復元できません。" },
     ],
+    updated: "2026-12-12",
   }),
 
   // ───────── Français ─────────
@@ -180,7 +191,7 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
     faqs: [
       { q: "Ça marche sur iPad ?", a: "Oui, mêmes étapes." },
       { q: "Faut-il une appli tierce ?", a: "Non, Safari et l’app Fichiers suffisent." },
-      { q: "Le son est-il conservé ?", a: "Oui, musique et son d’origine inclus." },
+      { q: "Le son est-il conservé ?", a: "Oui, si Instagram diffuse le Reel avec le son. Une musique coupée ou retirée par Instagram sera aussi absente du fichier." },
     ],
   }),
   g("fr", "android", "telecharger-reels-instagram-android", {
@@ -201,7 +212,7 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
   }),
   g("fr", "watermark", "telecharger-reels-sans-filigrane", {
     title: "Télécharger des Reels Instagram Sans Filigrane",
-    description: "Téléchargez les Reels Instagram sans filigrane ni logo, en qualité d’origine avec le son. Gratuit, sans appli.",
+    description: "Téléchargez les Reels Instagram sans le filigrane ajouté par Instagram, avec le son et sans recompression. Gratuit, sans appli.",
     keywords: ["télécharger reels sans filigrane", "reel instagram sans logo", "enlever filigrane reel", "reels sans watermark"],
     intro: "Le bouton « Télécharger » d’Instagram ajoute le logo et le @pseudo. ReelSave vous donne le fichier original, propre.",
     steps: ["Copiez le lien du Reel via Partager (✈️).", "Collez-le dans ReelSave.", "Touchez « Télécharger la vidéo » : vous obtenez le MP4 d’origine, sans marque ajoutée."],
@@ -210,9 +221,9 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
       { h: "Mieux que recadrer", p: "Recadrer ou flouter dégrade l’image ; le fichier d’origine est plus net." },
     ],
     faqs: [
-      { q: "Est-ce légal ?", a: "Pour un usage personnel ou vos propres contenus, oui ; republier le contenu d’autrui nécessite une autorisation." },
-      { q: "Perte de qualité ?", a: "Non, c’est le fichier lu par Instagram." },
-      { q: "La musique est-elle conservée ?", a: "Oui." },
+      { q: "Est-ce légal ?", a: "Cela dépend du contenu et de la loi de votre pays. Téléchargez uniquement vos propres contenus ou ceux que vous avez le droit de garder, et demandez l’autorisation avant de republier." },
+      { q: "Perte de qualité ?", a: "ReelSave ne recompresse pas la vidéo : il enregistre le MP4 qu’Instagram diffuse. La résolution dépend de la publication d’origine et n’est pas toujours la plus élevée." },
+      { q: "La musique est-elle conservée ?", a: "Oui, si Instagram diffuse le Reel avec la musique. Une musique coupée par Instagram ne peut pas être récupérée." },
     ],
   }),
 
@@ -230,7 +241,7 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
     faqs: [
       { q: "Funciona no iPad?", a: "Sim, os passos são os mesmos." },
       { q: "Preciso de app de terceiros?", a: "Não, só Safari e o app Arquivos." },
-      { q: "Salva com som?", a: "Sim, com música e áudio originais." },
+      { q: "Salva com som?", a: "Sim, se o Instagram reproduz o Reel com som. Se o Instagram silenciou ou removeu uma música, ela também não estará no download." },
     ],
   }),
   g("pt", "android", "baixar-reels-instagram-android", {
@@ -251,19 +262,24 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
   }),
   g("pt", "watermark", "baixar-reels-sem-marca-dagua", {
     title: "Baixar Reels do Instagram Sem Marca d'Água",
-    description: "Como baixar Reels do Instagram sem marca d'água nem logo, em qualidade original e com áudio. Grátis e sem app.",
-    keywords: ["baixar reels sem marca d'água", "reels sem marca d'água", "baixar reels sem logo", "tirar marca d'água reels"],
-    intro: "O “Baixar” do próprio Instagram coloca o logo e o @usuário no vídeo. Com o ReelSave você recebe o arquivo original, limpo.",
-    steps: ["Copie o link do Reel em Compartilhar (✈️).", "Cole no ReelSave.", "Toque em “Baixar vídeo”: você recebe o MP4 original, sem marca adicionada."],
+    description: "Como baixar Reels do Instagram sem a marca d'água que o próprio Instagram coloca: com áudio, sem recompressão e direto no celular. Grátis e sem app.",
+    keywords: ["baixar reels instagram sem marca d'água", "baixar reels do instagram sem marca d'água", "reels sem marca d'água", "baixar reels sem logo"],
+    intro: "Quando você usa o botão “Baixar” do próprio Instagram, o vídeo sai com o logo do Instagram e o @usuário. Com o ReelSave você salva o vídeo como o Instagram o reproduz no app: sem essa marca e sem nenhuma marca d'água nossa.",
+    steps: ["Copie o link do Reel em Compartilhar (✈️) › “Copiar link”.", "Cole no [ReelSave](/pt). A verificação começa sozinha.", "Toque em “Baixar vídeo”: o MP4 é salvo sem marca d'água adicionada."],
     tips: [
+      { h: "Download do Instagram x ReelSave", p: "O download do Instagram coloca logo e @usuário, só aparece em alguns Reels e muitas vezes tira a música protegida. O ReelSave não adiciona marca, funciona com qualquer link de Reel público e mantém o áudio que o Instagram toca naquele Reel." },
+      { h: "E a marca que já está no vídeo?", p: "Se o criador colocou o nome ou um logo dentro do próprio vídeo, ou se o Reel veio do TikTok, isso faz parte da imagem e continua lá. O ReelSave não edita vídeos nem remove marcas que já existem." },
+      { h: "Áudio e qualidade", p: "Você recebe o MP4 que o Instagram entrega para reprodução, com o áudio e sem recompressão. A resolução depende do envio original; não garantimos 1080p nem 4K. Música silenciada pelo Instagram não volta." },
+      { h: "Salvar no celular", p: "No Android, o vídeo vai para Downloads e aparece na Galeria. No iPhone, ele fica em Arquivos; toque em Compartilhar › “Salvar Vídeo” para levar ao app Fotos. Passo a passo: [iPhone](/pt/baixar-reels-instagram-iphone) e [Android](/pt/baixar-reels-instagram-android)." },
       { h: "Por que o Instagram põe marca d'água?", p: "Para proteger os criadores. Ao reutilizar Reels de outras pessoas, peça permissão e dê os créditos." },
-      { h: "Melhor que cortar", p: "Cortar ou desfocar a marca reduz a qualidade; o original é mais limpo." },
     ],
     faqs: [
-      { q: "É legal?", a: "Para uso pessoal ou seu próprio conteúdo, sim; repostar conteúdo alheio exige permissão." },
-      { q: "Perde qualidade?", a: "Não, é o mesmo arquivo que o Instagram reproduz." },
-      { q: "Mantém a música?", a: "Sim." },
+      { q: "É legal?", a: "Depende do conteúdo e da lei do seu país. Baixe apenas seu próprio conteúdo ou Reels que você tem permissão para salvar, e peça autorização antes de repostar." },
+      { q: "Perde qualidade?", a: "O ReelSave não recomprime o vídeo: ele salva o MP4 que o Instagram entrega para reprodução. A resolução depende do envio original e nem sempre é a mais alta." },
+      { q: "Mantém a música?", a: "Sim, se o Instagram reproduz o Reel com música. Uma música silenciada pelo Instagram não pode ser recuperada." },
+      { q: "Funciona no celular?", a: "Sim. O ReelSave funciona no navegador do Android e do iPhone, sem instalar nada." },
     ],
+    updated: "2026-12-12",
   }),
 
   // ───────── Русский ─────────
@@ -280,7 +296,7 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
     faqs: [
       { q: "Работает на iPad?", a: "Да, шаги те же." },
       { q: "Нужно стороннее приложение?", a: "Нет, только Safari и «Файлы»." },
-      { q: "Звук сохраняется?", a: "Да, оригинальная музыка и звук." },
+      { q: "Звук сохраняется?", a: "Да, если Instagram воспроизводит Reels со звуком. Если Instagram отключил или удалил трек, в скачанном файле его тоже не будет." },
     ],
   }),
   g("ru", "android", "skachat-rils-android", {
@@ -300,8 +316,8 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
     ],
   }),
   g("ru", "watermark", "skachat-rils-bez-vodyanogo-znaka", {
-    title: "Скачать Рилс без Водяного Знака (Оригинальное Качество)",
-    description: "Как скачать Reels из Instagram без водяного знака и логотипа, в оригинальном качестве со звуком. Бесплатно.",
+    title: "Скачать Рилс без Водяного Знака (Со Звуком)",
+    description: "Как скачать Reels из Instagram без водяного знака, который добавляет Instagram: со звуком и без пересжатия. Бесплатно.",
     keywords: ["скачать рилс без водяного знака", "рилс без логотипа", "убрать водяной знак рилс", "скачать reels без watermark"],
     intro: "Встроенная загрузка Instagram добавляет логотип и @имя. ReelSave даёт чистый оригинальный файл.",
     steps: ["Скопируйте ссылку через «Поделиться» (✈️).", "Вставьте её в ReelSave.", "Нажмите «Скачать видео» — получите оригинальный MP4 без добавленных отметок."],
@@ -310,9 +326,9 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
       { h: "Лучше, чем обрезка", p: "Обрезка или размытие портят качество; оригинал чище." },
     ],
     faqs: [
-      { q: "Это законно?", a: "Для личного использования и своего контента — да; повторная публикация чужого требует разрешения." },
-      { q: "Качество теряется?", a: "Нет, это тот же файл, что воспроизводит Instagram." },
-      { q: "Музыка остаётся?", a: "Да." },
+      { q: "Это законно?", a: "Это зависит от контента и законов вашей страны. Скачивайте только свой контент или Reels, на которые у вас есть разрешение, и спрашивайте автора перед повторной публикацией." },
+      { q: "Качество теряется?", a: "ReelSave не пересжимает видео, а сохраняет MP4, который Instagram отдаёт для воспроизведения. Разрешение зависит от исходной загрузки и не всегда максимальное." },
+      { q: "Музыка остаётся?", a: "Да, если Instagram воспроизводит Reels с музыкой. Отключённую Instagram музыку восстановить нельзя." },
     ],
   }),
 
@@ -330,7 +346,7 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
     faqs: [
       { q: "Funziona su iPad?", a: "Sì, stessi passaggi." },
       { q: "Serve un’app di terze parti?", a: "No, bastano Safari e l’app File." },
-      { q: "C’è l’audio?", a: "Sì, musica e audio originali." },
+      { q: "C’è l’audio?", a: "Sì, se Instagram riproduce il Reel con l’audio. Se Instagram ha silenziato o rimosso un brano, mancherà anche nel file." },
     ],
   }),
   g("it", "android", "scaricare-reel-instagram-android", {
@@ -351,7 +367,7 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
   }),
   g("it", "watermark", "scaricare-reel-senza-filigrana", {
     title: "Scaricare Reel di Instagram Senza Filigrana",
-    description: "Come scaricare i Reel di Instagram senza filigrana né logo, in qualità originale con audio. Gratis e senza app.",
+    description: "Come scaricare i Reel di Instagram senza la filigrana aggiunta da Instagram, con audio e senza ricompressione. Gratis e senza app.",
     keywords: ["scaricare reel senza filigrana", "reel senza logo", "togliere filigrana reel", "reel instagram senza watermark"],
     intro: "Il download integrato di Instagram aggiunge logo e @nomeutente. ReelSave ti dà il file originale, pulito.",
     steps: ["Copia il link del Reel da Condividi (✈️).", "Incollalo su ReelSave.", "Tocca “Scarica video”: ottieni l’MP4 originale senza marchi aggiunti."],
@@ -360,9 +376,9 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
       { h: "Meglio che ritagliare", p: "Ritagliare o sfocare riduce la qualità; l’originale è più nitido." },
     ],
     faqs: [
-      { q: "È legale?", a: "Per uso personale o contenuti tuoi sì; ripubblicare contenuti altrui richiede permesso." },
-      { q: "Si perde qualità?", a: "No, è lo stesso file riprodotto da Instagram." },
-      { q: "Resta la musica?", a: "Sì." },
+      { q: "È legale?", a: "Dipende dal contenuto e dalle leggi del tuo Paese. Scarica solo contenuti tuoi o Reel che hai il permesso di salvare, e chiedi prima di ripubblicare." },
+      { q: "Si perde qualità?", a: "ReelSave non ricomprime il video: salva l’MP4 che Instagram usa per la riproduzione. La risoluzione dipende dal caricamento originale e non è sempre la più alta." },
+      { q: "Resta la musica?", a: "Sì, se Instagram riproduce il Reel con la musica. Un brano silenziato da Instagram non si può recuperare." },
     ],
   }),
 
@@ -380,7 +396,7 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
     faqs: [
       { q: "Werkt het op iPad?", a: "Ja, dezelfde stappen." },
       { q: "Heb ik een extra app nodig?", a: "Nee, alleen Safari en Bestanden." },
-      { q: "Zit het geluid erbij?", a: "Ja, originele muziek en geluid." },
+      { q: "Zit het geluid erbij?", a: "Ja, als Instagram de Reel met geluid afspeelt. Heeft Instagram een nummer gedempt of verwijderd, dan zit het ook niet in de download." },
     ],
   }),
   g("nl", "android", "instagram-reels-downloaden-android", {
@@ -400,20 +416,22 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
     ],
   }),
   g("nl", "watermark", "instagram-reels-downloaden-zonder-watermerk", {
-    title: "Instagram Reels Downloaden Zonder Watermerk",
-    description: "Download Instagram Reels zonder watermerk of logo, in originele kwaliteit met geluid. Gratis en zonder app.",
-    keywords: ["instagram reels downloaden zonder watermerk", "reels zonder watermerk", "watermerk verwijderen reels", "reels zonder logo"],
-    intro: "De ingebouwde download van Instagram zet er het logo en de @gebruikersnaam op. ReelSave geeft je het originele, schone bestand.",
-    steps: ["Kopieer de Reel-link via Delen (✈️).", "Plak hem in ReelSave.", "Tik op ‘Video downloaden’: je krijgt de originele MP4 zonder extra markering."],
+    title: "Instagram Reel downloaden zonder watermerk",
+    description: "Instagram Reel downloaden zonder het watermerk dat Instagram zelf toevoegt: met geluid, zonder hercompressie en direct op je telefoon. Gratis en zonder app.",
+    keywords: ["instagram reel downloaden zonder watermerk", "reel downloaden zonder watermerk", "instagram reels downloaden zonder watermerk", "reels zonder logo"],
+    intro: "Download je een Reel via de knop van Instagram zelf, dan staan het Instagram-logo en de @gebruikersnaam in beeld. Met ReelSave sla je de video op zoals Instagram hem in de app afspeelt: zonder die markering en zonder watermerk van ons.",
+    steps: ["Kopieer de Reel-link via Delen (✈️) › ‘Link kopiëren’.", "Plak de link in [ReelSave](/nl). De controle start vanzelf.", "Tik op ‘Video downloaden’: de MP4 wordt opgeslagen zonder extra watermerk."],
     tips: [
-      { h: "Waarom een watermerk?", p: "Om makers te beschermen. Hergebruik Reels van anderen alleen met toestemming en bronvermelding." },
-      { h: "Beter dan bijsnijden", p: "Bijsnijden of vervagen kost kwaliteit; het origineel is scherper." },
+      { h: "Waarom zet Instagram er een watermerk op?", p: "Zodat de maker zichtbaar blijft als een Reel wordt gedeeld. Gebruik Reels van anderen alleen met toestemming en bronvermelding." },
+      { h: "En een watermerk dat al in de video zit?", p: "Heeft de maker zijn naam of logo in de video zelf gezet, of komt de Reel van TikTok, dan hoort dat bij het beeld en blijft het staan. ReelSave bewerkt geen video’s en verwijdert geen bestaande watermerken." },
+      { h: "Reel opslaan op je telefoon", p: "Op Android komt de video in Downloads en in je Galerij. Op iPhone staat hij eerst in Bestanden; kies Deel › ‘Bewaar video’ om hem naar Foto’s te zetten. Stap voor stap: [iPhone](/nl/instagram-reels-downloaden-iphone) en [Android](/nl/instagram-reels-downloaden-android)." },
     ],
     faqs: [
-      { q: "Is het legaal?", a: "Voor eigen gebruik of eigen content wel; content van anderen opnieuw plaatsen vraagt toestemming." },
-      { q: "Verlies je kwaliteit?", a: "Nee, het is hetzelfde bestand dat Instagram afspeelt." },
-      { q: "Blijft de muziek erin?", a: "Ja." },
+      { q: "Is het legaal?", a: "Dat hangt af van de content en de wet in je land. Download alleen je eigen content of Reels waarvoor je toestemming hebt, en vraag het de maker voordat je iets opnieuw plaatst." },
+      { q: "Verlies je kwaliteit?", a: "ReelSave comprimeert de video niet opnieuw: je krijgt de MP4 die Instagram afspeelt. De resolutie hangt af van de upload en is niet altijd de hoogste." },
+      { q: "Blijft de muziek erin?", a: "Ja, als Instagram de Reel met muziek afspeelt. Muziek die Instagram heeft gedempt, komt niet terug." },
     ],
+    updated: "2026-12-12",
   }),
 
   // ───────── Polski ─────────
@@ -430,7 +448,7 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
     faqs: [
       { q: "Czy działa na iPadzie?", a: "Tak, kroki są takie same." },
       { q: "Czy potrzebuję aplikacji?", a: "Nie, wystarczą Safari i Pliki." },
-      { q: "Czy jest dźwięk?", a: "Tak, oryginalna muzyka i dźwięk." },
+      { q: "Czy jest dźwięk?", a: "Tak, jeśli Instagram odtwarza rolkę z dźwiękiem. Utworu wyciszonego lub usuniętego przez Instagram nie będzie też w pobranym pliku." },
     ],
   }),
   g("pl", "android", "jak-pobrac-rolke-z-instagrama-android", {
@@ -451,7 +469,7 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
   }),
   g("pl", "watermark", "pobierz-rolki-bez-znaku-wodnego", {
     title: "Pobierz Rolki z Instagrama Bez Znaku Wodnego",
-    description: "Jak pobrać rolki z Instagrama bez znaku wodnego i logo, w oryginalnej jakości z dźwiękiem. Za darmo, bez aplikacji.",
+    description: "Jak pobrać rolki z Instagrama bez znaku wodnego dodawanego przez Instagram, z dźwiękiem i bez ponownej kompresji. Za darmo, bez aplikacji.",
     keywords: ["pobierz rolki bez znaku wodnego", "rolki bez logo", "usunąć znak wodny rolki", "instagram reels bez znaku wodnego"],
     intro: "Wbudowane pobieranie Instagrama dodaje logo i @nazwę. ReelSave daje czysty, oryginalny plik.",
     steps: ["Skopiuj link do rolki przez Udostępnij (✈️).", "Wklej go w ReelSave.", "Dotknij „Pobierz film” – otrzymasz oryginalny MP4 bez dodanych oznaczeń."],
@@ -460,17 +478,12 @@ export const LOCALE_GUIDES: LocaleGuide[] = [
       { h: "Lepsze niż przycinanie", p: "Przycinanie lub rozmywanie obniża jakość; oryginał jest ostrzejszy." },
     ],
     faqs: [
-      { q: "Czy to legalne?", a: "Do użytku osobistego i własnych treści – tak; ponowna publikacja cudzych wymaga zgody." },
-      { q: "Czy tracę jakość?", a: "Nie, to ten sam plik, który odtwarza Instagram." },
-      { q: "Czy muzyka zostaje?", a: "Tak." },
+      { q: "Czy to legalne?", a: "To zależy od treści i prawa w twoim kraju. Pobieraj tylko własne treści lub rolki, na które masz zgodę, i zapytaj autora przed ponowną publikacją." },
+      { q: "Czy tracę jakość?", a: "ReelSave nie kompresuje filmu ponownie: zapisuje plik MP4, który Instagram udostępnia do odtwarzania. Rozdzielczość zależy od oryginalnego przesłania i nie zawsze jest najwyższa." },
+      { q: "Czy muzyka zostaje?", a: "Tak, jeśli Instagram odtwarza rolkę z muzyką. Wyciszonej przez Instagram muzyki nie da się przywrócić." },
     ],
   }),
 ];
 
 export const guidesFor = (lang: string) => LOCALE_GUIDES.filter((x) => x.lang === lang);
 export const getLocaleGuide = (lang: string, slug: string) => LOCALE_GUIDES.find((x) => x.lang === lang && x.slug === slug);
-/** hreflang map: same topic across all languages (+ English device guide where it exists). */
-export const topicLanguages = (topic: Topic): Record<string, string> => {
-  const en: Partial<Record<Topic, string>> = { iphone: "/download-instagram-reels-iphone", android: "/download-instagram-reels-android", watermark: "/blog/download-instagram-reels-without-watermark" };
-  return { ...(en[topic] ? { en: en[topic]! } : {}), ...Object.fromEntries(LOCALE_GUIDES.filter((x) => x.topic === topic).map((x) => [x.lang, `/${x.lang}/${x.slug}`])) };
-};

@@ -7,6 +7,7 @@ import { JsonLd, breadcrumbLd } from "@/components/json-ld";
 import { GUIDES, getGuide } from "@/lib/guides";
 import { POSTS } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
+import { LANGUAGE_NAMES, hreflangFor } from "@/lib/hreflang";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => GUIDES.map((g) => ({ slug: g.slug }));
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: guide.metaTitle,
     description: guide.description,
-    alternates: { canonical: `/${guide.slug}` },
+    alternates: { canonical: `/${guide.slug}`, languages: hreflangFor(`/${guide.slug}`) },
     openGraph: { title: guide.metaTitle, description: guide.description, url: `/${guide.slug}`, type: "article" },
     twitter: { title: guide.metaTitle, description: guide.description },
   };
@@ -30,6 +31,7 @@ export default async function GuidePage({ params }: Props) {
   if (!guide) notFound();
   const url = `${SITE_URL}/${guide.slug}`;
   const others = GUIDES.filter((g) => g.slug !== guide.slug);
+  const translations = Object.entries(hreflangFor(`/${guide.slug}`) ?? {}).filter(([k]) => k !== "en" && k !== "x-default");
 
   return (
     <article className="px-4 py-10">
@@ -92,6 +94,14 @@ export default async function GuidePage({ params }: Props) {
             <li><Link href="/hi" className="text-brand-600 hover:underline">Instagram Reel Download Kaise Kare (Hindi)</Link></li>
             <li><Link href="/" className="text-brand-600 hover:underline">Instagram Reels Downloader</Link></li>
           </ul>
+          {translations.length > 0 && (
+            <>
+              <h2 className="mt-6 font-semibold">Other languages</h2>
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                {translations.map(([code, href]) => <li key={code}><Link href={href} hrefLang={code} className="text-brand-600 hover:underline">{LANGUAGE_NAMES[code] ?? code}</Link></li>)}
+              </ul>
+            </>
+          )}
         </aside>
       </div>
     </article>
