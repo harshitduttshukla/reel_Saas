@@ -8,3 +8,6 @@ out
 next-env.d.ts
 .DS_Store
 bin/
+
+# Local SEO audit notes and screenshots (not deployed)
+docs/
