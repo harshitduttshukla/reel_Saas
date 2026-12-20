@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@/app/globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_SOCIAL_IMAGE, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -14,9 +14,9 @@ export const rootMetadata: Metadata = {
   publisher: SITE_NAME,
   category: "technology",
   formatDetection: { telephone: false },
-  openGraph: { type: "website", siteName: SITE_NAME, title: SITE_TITLE, description: SITE_DESCRIPTION, url: "/", locale: "en_US" },
-  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+  openGraph: { type: "website", siteName: SITE_NAME, title: SITE_TITLE, description: SITE_DESCRIPTION, url: "/", locale: "en_US", images: [SITE_SOCIAL_IMAGE] },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION, images: [SITE_SOCIAL_IMAGE] },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-video-preview": -1 } },
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
 };
 

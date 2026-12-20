@@ -8,7 +8,7 @@ import { JsonLd, breadcrumbLd } from "@/components/json-ld";
 import { POSTS, getPost, type BlogSection } from "@/lib/blog";
 import { GUIDES } from "@/lib/guides";
 import { HINGLISH_GUIDES } from "@/lib/hinglish-guides";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_SOCIAL_IMAGE, SITE_URL } from "@/lib/site";
 import { LANGUAGE_NAMES, hreflangFor } from "@/lib/hreflang";
 import { RichText } from "@/components/rich-text";
 import { stripLinks } from "@/lib/rich-text";
@@ -75,6 +75,9 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
+  const image = post.cover
+    ? { url: post.cover.src, width: post.cover.width, height: post.cover.height, alt: post.cover.alt }
+    : SITE_SOCIAL_IMAGE;
   return {
     title: post.absoluteMetaTitle ? { absolute: post.metaTitle } : post.metaTitle,
     description: post.description,
@@ -86,12 +89,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `/blog/${post.slug}`,
       publishedTime: post.published,
       modifiedTime: post.updated,
-      ...(post.cover && { images: [{ url: post.cover.src, width: post.cover.width, height: post.cover.height, alt: post.cover.alt }] }),
+      images: [image],
     },
     twitter: {
       title: post.metaTitle,
       description: post.description,
-      ...(post.cover && { card: "summary_large_image" as const, images: [{ url: post.cover.src, alt: post.cover.alt }] }),
+      card: "summary_large_image",
+      images: [image],
     },
   };
 }
@@ -114,8 +118,8 @@ export default async function BlogPostPage({ params }: Props) {
       datePublished: post.published,
       dateModified: post.updated,
       mainEntityOfPage: url,
-      image: post.cover ? { "@type": "ImageObject", url: `${SITE_URL}${post.cover.src}`, width: post.cover.width, height: post.cover.height } : `${SITE_URL}/opengraph-image`,
-      author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+      image: post.cover ? { "@type": "ImageObject", url: `${SITE_URL}${post.cover.src}`, width: post.cover.width, height: post.cover.height } : `${SITE_URL}${SITE_SOCIAL_IMAGE.url}`,
+      author: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/about` },
       publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.svg` } },
     },
   ];
@@ -134,8 +138,10 @@ export default async function BlogPostPage({ params }: Props) {
         </nav>
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{post.title}</h1>
         <p className="mt-3 text-sm text-slate-500">
+          <Link href="/about" rel="author" className="underline hover:text-slate-900">{post.byline ?? `By ${SITE_NAME}`}</Link>
+          {" · "}
           {post.byline ? (
-            <>{post.byline} · Research checked <time dateTime={post.updated}>{fmtDate(post.updated, "en-GB")}</time></>
+            <>Research checked <time dateTime={post.updated}>{fmtDate(post.updated, "en-GB")}</time></>
           ) : (
             <>Updated <time dateTime={post.updated}>{fmtDate(post.updated)}</time></>
           )} · {post.readMinutes} min read

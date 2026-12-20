@@ -14,9 +14,9 @@ function langOf(path: string): string {
   return VALID_CODES.has(first) && first !== "x-default" ? first : "en";
 }
 
-test("there are exactly 57 unique indexable URLs", () => {
-  assert.equal(paths.length, 57);
-  assert.equal(pathSet.size, 57);
+test("there are exactly 60 unique indexable URLs", () => {
+  assert.equal(paths.length, 60);
+  assert.equal(pathSet.size, 60);
 });
 
 test("every alternate uses a valid language code and points at an existing indexable URL", () => {

@@ -1,6 +1,28 @@
 import type { NextConfig } from "next";
+import { mediaHostRules } from "./src/lib/media-host";
+
+const development = process.env.NODE_ENV === "development";
+const mediaSources = mediaHostRules()
+  .filter((host) => /^\.?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.?$/.test(host))
+  .map((host) => `https://${host.startsWith(".") ? "*" : ""}${host}`);
+
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  // Statically rendered App Router pages include inline hydration scripts.
+  `script-src 'self' 'unsafe-inline'${development ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  `connect-src 'self'${development ? " ws: wss:" : ""}`,
+  ["img-src 'self' data:", ...mediaSources].join(" "),
+  ["media-src 'self'", ...mediaSources].join(" "),
+  "frame-src https://www.youtube-nocookie.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
 
 const securityHeaders = [
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "no-referrer" },

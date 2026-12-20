@@ -4,7 +4,7 @@
  */
 const DEFAULT_SUFFIXES = [".cdninstagram.com", ".fbcdn.net"];
 
-function extraHosts(): string[] {
+function extraMediaHosts(): string[] {
   return (process.env.MEDIA_ALLOWED_HOSTS ?? "")
     .split(",")
     .map((h) => h.trim().toLowerCase())
@@ -15,7 +15,11 @@ function isIpLiteral(host: string): boolean {
   return /^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.includes(":") || host.startsWith("[");
 }
 
-export function isAllowedMediaUrl(value: string, extras: string[] = extraHosts()): boolean {
+export function mediaHostRules(extras: string[] = extraMediaHosts()): string[] {
+  return [...DEFAULT_SUFFIXES, ...extras];
+}
+
+export function isAllowedMediaUrl(value: string, extras: string[] = extraMediaHosts()): boolean {
   let url: URL;
   try {
     url = new URL(value);
@@ -28,6 +32,5 @@ export function isAllowedMediaUrl(value: string, extras: string[] = extraHosts()
   const host = url.hostname.toLowerCase();
   if (!host || isIpLiteral(host) || host === "localhost" || host.endsWith(".local") || host.endsWith(".internal")) return false;
 
-  const rules = [...DEFAULT_SUFFIXES, ...extras];
-  return rules.some((rule) => (rule.startsWith(".") ? host.endsWith(rule) && host.length > rule.length : host === rule));
+  return mediaHostRules(extras).some((rule) => (rule.startsWith(".") ? host.endsWith(rule) && host.length > rule.length : host === rule));
 }
