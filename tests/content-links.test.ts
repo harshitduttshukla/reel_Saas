@@ -61,7 +61,7 @@ test("no-sound article keeps every link from the source PDF", () => {
     "https://www.itechguides.com/why-is-my-downloaded-instagram-reel-silent/",
   ]) assert.ok(external.has(t), t);
   const reverse = POSTS.filter((p) => linkTargets(p).includes("/blog/instagram-reels-downloaded-without-sound")).map((p) => p.slug);
-  assert.deepEqual(reverse.sort(), ["save-instagram-reels-with-music", "why-cant-i-download-instagram-reels"]);
+  assert.deepEqual(reverse.sort(), ["instagram-reels-downloader-free", "save-instagram-reels-with-music", "why-cant-i-download-instagram-reels"]);
 });
 
 test("no overstated quality or detection claims remain in content", () => {

@@ -76,7 +76,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
   return {
-    title: post.metaTitle,
+    title: post.absoluteMetaTitle ? { absolute: post.metaTitle } : post.metaTitle,
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}`, languages: hreflangFor(`/blog/${post.slug}`) },
     openGraph: {
@@ -140,7 +140,24 @@ export default async function BlogPostPage({ params }: Props) {
             <>Updated <time dateTime={post.updated}>{fmtDate(post.updated)}</time></>
           )} · {post.readMinutes} min read
         </p>
-        {post.cover && (
+        {post.youtubeVideoId ? (
+          <div className="mt-6">
+            <iframe
+              className="block aspect-video min-h-[200px] w-full rounded-2xl bg-slate-900 ring-1 ring-slate-200"
+              src={`https://www.youtube-nocookie.com/embed/${post.youtubeVideoId}`}
+              title={post.title}
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+            <a
+              href={`https://youtu.be/${post.youtubeVideoId}`}
+              className="mt-3 inline-block text-sm font-medium text-brand-600 underline"
+            >
+              Watch on YouTube
+            </a>
+          </div>
+        ) : post.cover && (
           <Image
             src={post.cover.src}
             width={post.cover.width}

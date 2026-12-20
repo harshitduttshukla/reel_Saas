@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Instagram } from "lucide-react";
 import { SITE_NAME } from "@/lib/site";
 import { GUIDES } from "@/lib/guides";
 import { HINGLISH_GUIDES } from "@/lib/hinglish-guides";
@@ -17,7 +18,13 @@ export function Footer({ lang = "en" }: { lang?: string }) {
   return (
     <footer className="border-t border-slate-200 bg-white">
       <div className="mx-auto max-w-6xl px-4 pt-8">
-        <Link href={home} className="flex items-center gap-2 font-bold text-slate-900"><LogoMark size={28} />{SITE_NAME}</Link>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Link href={home} className="flex items-center gap-2 font-bold text-slate-900"><LogoMark size={28} />{SITE_NAME}</Link>
+          <a href="https://www.instagram.com/harshitshukla.ai/" className={`inline-flex items-center gap-2 text-sm ${linkCls}`}>
+            <Instagram size={16} aria-hidden="true" />
+            <span className="sr-only">Instagram </span>@harshitshukla.ai
+          </a>
+        </div>
         {localGuides.length > 0 && (
           <nav aria-label={t.guides} className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
             {localGuides.map((g) => <Link key={g.slug} href={`/${lang}/${g.slug}`} className={linkCls}>{g.title.replace(/\s*[（(].*$/, "")}</Link>)}

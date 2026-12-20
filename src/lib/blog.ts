@@ -36,6 +36,8 @@ export interface BlogPost {
   slug: string;
   title: string;
   metaTitle: string;
+  /** Use the meta title verbatim, without the site-wide title suffix. */
+  absoluteMetaTitle?: boolean;
   description: string;
   published: string;
   updated: string;
@@ -43,6 +45,7 @@ export interface BlogPost {
   /** Byline label shown with the date, e.g. "ReelSave guide". */
   byline?: string;
   cover?: BlogCover;
+  youtubeVideoId?: string;
   intro: string;
   sections: BlogSection[];
   /** Heading for the FAQ block; defaults to "FAQ". */
@@ -53,6 +56,172 @@ export interface BlogPost {
 }
 
 export const POSTS: BlogPost[] = [
+  {
+    slug: "download-instagram-reels-mp4-with-audio",
+    title: "How to Download Instagram Reels as MP4 With Audio",
+    metaTitle: "Download Instagram Reels as MP4 With Audio | ReelSave Guide",
+    description: "Download Instagram Reels as MP4 in HD with audio using ReelSave. Free online, no login, app installation, or extra watermark required.",
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    readMinutes: 3,
+    intro:
+      "To download a public Instagram Reel as an MP4 with sound, copy its link, paste it into the ReelSave form below and select Download Video. The free browser tool saves the available video and audio in one file and adds no watermark. The resolution and soundtrack depend on the media Instagram makes available for that Reel.",
+    sections: [
+      {
+        heading: "How to save the Reel and its audio in one file",
+        ordered: true,
+        list: [
+          "Open a Reel you own or have permission to download. Play it in Instagram and tap the speaker icon if it starts muted. Listen for the voice, music or sound you want in the saved copy.",
+          "Tap Share and choose Copy link. If you’re on a computer, you can copy the address of the individual Reel from your browser.",
+          "Paste the link into the ReelSave form on this page. Once the preview loads, select Download Video. ReelSave needs the public link and runs in your browser without an account.",
+          "Open the MP4 from your device’s Downloads folder or browser download list. Play through a section where you expect sound before adding the file to a project. [Apple Support on finding Safari downloads](https://support.apple.com/en-us/102440)",
+        ],
+      },
+      {
+        heading: "What an MP4 download includes",
+        paragraphs: [
+          "MP4 is a file format that can hold video and audio together. When the sound is available, you can play the clip offline using that single file. An MP4 can also contain video alone, so the extension doesn’t confirm that an audio track is present. [MDN’s guide to MP4 and other media formats](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers#mpeg-4_mp4)",
+          "The size of the picture depends on the version ReelSave can access. If you need a particular frame size for an edit, [check the resolution of the saved MP4](/blog/download-hd-instagram-reels-without-watermark). If you filmed the Reel yourself, keep your original export for future edits.",
+        ],
+      },
+      {
+        heading: "Why the Reel plays in Instagram but the MP4 is silent",
+        paragraphs: [
+          "The audio you hear in Instagram can differ from what’s available in a download. For example, Instagram’s built-in Download can omit licensed music. Check which method you used before troubleshooting the file. [TechCrunch on audio in Instagram’s built-in downloads](https://techcrunch.com/2023/11/22/instagram-now-allows-anyone-to-download-public-reels/)",
+        ],
+        list: [
+          "If both copies are silent, turn up media volume and check whether the Reel is muted in Instagram. A download can’t restore audio that’s been removed from the source.",
+          "If only the MP4 is silent, try another player. On a Mac, open the file in QuickTime Player and choose Window › Show Movie Inspector to look for audio details. [Apple Support on inspecting a media file](https://support.apple.com/guide/quicktime-player/view-information-about-a-movie-file-qtp65619118c/mac)",
+          "If the file cuts off early, check your browser’s download history and retry if the transfer is incomplete. If the full video plays and has no audio track, use your original export or ask the creator for a copy with sound.",
+        ],
+        paragraphsAfter: [
+          "For steps to get the saved file into your phone’s photo library, see [how to save a Reel with music to your gallery](/blog/save-instagram-reels-with-music).",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Can I download the audio as an MP3?", a: "ReelSave provides the Reel as an MP4 with available audio. It doesn’t offer a separate MP3 download." },
+      { q: "Will the download have a watermark?", a: "ReelSave adds no watermark. Any logo or text already part of the video stays visible." },
+      { q: "Can I reuse the Reel’s soundtrack in another video?", a: "Confirm that you have permission to use the soundtrack for that purpose before publishing. If you own the footage and need a replacement track, use your editing project so you can control the audio mix." },
+    ],
+  },
+  {
+    slug: "download-hd-instagram-reels-without-watermark",
+    title: "How to Download HD Instagram Reels Free Without an Added Watermark",
+    metaTitle: "Instagram Reels Downloader – Download HD Reels Free Without Watermark",
+    absoluteMetaTitle: true,
+    description: "Save public Instagram Reels as MP4 for free with no added watermark. Learn how to check the downloaded resolution and get a sharper copy of your own Reel.",
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    readMinutes: 4,
+    intro:
+      "Copy the link to a public Instagram Reel, paste it into the ReelSave form below and choose Download Video. ReelSave is free and adds no logo or username to the MP4. The resolution depends on the video available for playback. Here’s how to check whether your copy is HD and what to do if it looks blurry.",
+    sections: [
+      {
+        heading: "How to download a Reel as MP4",
+        ordered: true,
+        list: [
+          "Open a public Reel you own or have permission to save. In Instagram, tap the Share icon and select Copy link. On a computer, you can copy the address from the individual Reel’s page.",
+          "Paste the link into the downloader above. When the preview loads, select Download Video.",
+          "Open the saved MP4 from your device’s Downloads folder. On iPhone, start in Files. See the [free Reel downloader guide](/blog/instagram-reels-downloader-free) for device-specific steps.",
+        ],
+      },
+      {
+        heading: "Check whether your downloaded Reel is HD",
+        paragraphs: [
+          "Check the MP4’s frame dimensions. A vertical 720 × 1280 file is HD, while 1080 × 1920 is Full HD. Two files with the same dimensions can still look different because motion, lighting and compression affect how much detail survives.",
+          "On a Mac, open the file in QuickTime Player and choose Window › Show Movie Inspector. On Windows, right-click the MP4 in File Explorer, choose Properties, then check Frame width and Frame height under Details. [Apple Support’s guide to QuickTime Movie Inspector](https://support.apple.com/guide/quicktime-player/view-information-about-a-movie-file-qtp65619118c/mac)",
+          "For a quick visual check, pause on a frame with small text and play a section with fast motion. Look for smeared lettering or blocky patches before using the clip in an edit.",
+        ],
+      },
+      {
+        heading: "Why a downloaded Reel can look blurry",
+        paragraphs: [
+          "ReelSave saves the video available for playback, and the resolution can vary by Reel. If the MP4 is smaller than you need, enlarging it in an editor increases its dimensions without restoring lost detail.",
+          "For your own Reel, look for the original export in your editor, phone or cloud backup. For a collaborator’s Reel, ask for their export and confirm that you can reuse it before editing or posting. Use the MP4 from Instagram when the available quality suits your project.",
+        ],
+      },
+      {
+        heading: "Which watermarks stay in the MP4?",
+        paragraphs: [
+          "Instagram’s built-in Download can add the Instagram logo and the creator’s account name. ReelSave adds no branding to the MP4 it saves. A logo, caption or handle embedded in the video frames stays visible. If you need a clean master of your own edit, export it from the original project with the overlay turned off. [TechCrunch on Instagram’s built-in Reel downloads](https://techcrunch.com/2023/11/22/instagram-now-allows-anyone-to-download-public-reels/)",
+        ],
+      },
+      {
+        heading: "What to check before you reuse the file",
+        list: [
+          "Play the whole clip to check sound and make sure the ending downloaded. If it’s silent, see [how Reel audio works](/blog/save-instagram-reels-with-music).",
+          "Check the frame dimensions against your project settings before cropping or scaling.",
+          "If you plan to share someone else’s clip, get permission and keep the creator’s credit. Confirm that any music can be used where you plan to publish.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Can I download every Reel in 1080p?", a: "The MP4’s resolution depends on what Instagram makes available for playback. Check the downloaded file’s width and height before using it." },
+      { q: "Can I choose 1080p or 4K in ReelSave?", a: "ReelSave downloads the available MP4 and provides no resolution selector. If your own Reel needs a specific output size, export from the original project." },
+      { q: "Is a private Reel supported?", a: "ReelSave works with public Reels. For content on your own private account, use [Instagram’s download or export options](/blog/download-your-own-instagram-reels)." },
+    ],
+  },
+  {
+    slug: "instagram-reels-downloader-free",
+    title: "Free Instagram Reels Downloader — How to Save Reels as MP4",
+    metaTitle: "Free Instagram Reels Downloader Guide | Save Reels as MP4",
+    description: "Download public Instagram Reels for free as MP4 with ReelSave. No login or app required. Get steps for iPhone, Android and desktop, plus fixes for failed downloads.",
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    readMinutes: 4,
+    intro:
+      "To download a public Instagram Reel for free, open the Reel, tap Share, then Copy link. Paste the link into [ReelSave](/) and select Download Video once the preview loads. ReelSave saves an MP4 you can watch offline, with no sign-up or app install. Use it for your own Reels or videos you have permission to download.",
+    sections: [
+      {
+        heading: "How to download Instagram Reels for free",
+        ordered: true,
+        list: [
+          "Open the individual Reel. In the Instagram app, tap the paper-plane Share icon and select Copy link. On a computer, open the Reel in your browser and copy its address from the address bar.",
+          "Paste the link into the ReelSave form on this page. Use the link to the video itself, such as instagram.com/reel/EXAMPLE/. A profile link or a username won't identify the video.",
+          "Check the preview to make sure it's the right Reel, then select Download Video. If your browser asks where to save the MP4, choose a folder you can find again.",
+        ],
+      },
+      {
+        heading: "Where to find the downloaded Reel",
+        list: [
+          "iPhone or iPad — Open Files and look in Downloads. You can also open Safari’s Downloads list to find a file you just saved. To add the video to Photos, open the MP4, tap Share and choose Save Video if available. [Apple’s guide to finding downloads](https://support.apple.com/en-us/102440)",
+          "Android — Open the Files app and look in Downloads. In Chrome, you can also tap the three-dot menu and select Downloads. [Google Chrome Help for Android downloads](https://support.google.com/chrome/answer/95759?co=GENIE.Platform%3DAndroid&hl=en-GB_ALL)",
+          "Windows, Mac or Chromebook — Open your browser’s downloads list and use the option to show the file in its folder. Check your Downloads folder first if you use the browser’s default location.",
+        ],
+      },
+      {
+        heading: "When to use Instagram’s built-in download",
+        paragraphs: [
+          "If you’re on your phone and see Download in the Reel’s Share menu, you can save it directly from Instagram. The option is available on eligible public Reels and creators can turn it off. Instagram’s copy can include its logo and the creator’s username, and licensed music may be missing. [Instagram’s Reel download settings](https://srt.facebook.com/help/instagram/520831036611383) · [TechCrunch on watermarks and audio](https://techcrunch.com/2023/11/22/instagram-now-allows-anyone-to-download-public-reels/)",
+          "If you just want to find a Reel again later, use Instagram’s Save option to bookmark it inside the app. Choose Download when you need a video file for offline viewing. If a creator has disabled downloads, ask them for a copy.",
+        ],
+      },
+      {
+        heading: "What video quality, audio and watermark to expect",
+        paragraphs: [
+          "ReelSave uses the MP4 available for playback, so the resolution varies by Reel. It saves the available audio and adds no watermark of its own. Logos, captions and creator names embedded in the picture remain visible in the download.",
+          "Play the Reel in Instagram before downloading if the audio matters. If the song has been muted or removed at the source, downloading it again won't restore the track. If the Reel plays with sound but the MP4 is silent, check [the guide to fixing Reel downloads with no sound](/blog/instagram-reels-downloaded-without-sound).",
+        ],
+      },
+      {
+        heading: "What to do when a Reel won’t download",
+        list: [
+          "Link rejected — Open the individual Reel and copy a fresh link from Share. Check that you pasted a link to the Reel itself.",
+          "Reel unavailable — Open the link in a signed-out browser window. If Instagram says the Reel is private or unavailable, ask the creator for a copy. ReelSave supports public Reels.",
+          "File missing — Check your browser’s download history before trying again. An incomplete entry usually means the download stopped before the file was saved.",
+        ],
+        paragraphsAfter: [
+          "If a public link still fails, see [why an Instagram Reel might not download](/blog/why-cant-i-download-instagram-reels) for more checks.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Is ReelSave free, and do I need an Instagram login?", a: "ReelSave is free to use in your browser. All you need to submit is the public Reel link. ReelSave does not ask for your Instagram credentials." },
+      { q: "Can I download my own Reel from a private account?", a: "Use Instagram’s download or export options for your own private content. See [how to download your own Instagram Reels](/blog/download-your-own-instagram-reels)." },
+      { q: "Can I repost a Reel after downloading it?", a: "Get permission from the creator before reposting someone else’s Reel, and confirm that you can reuse any music in it on the platform where you plan to post." },
+    ],
+  },
   {
     slug: "download-instagram-reels-without-watermark",
     title: "How to Download Instagram Reels Without Watermark (2026 Guide)",
@@ -103,6 +272,7 @@ export const POSTS: BlogPost[] = [
         heading: "What quality and audio do you get?",
         paragraphs: [
           "ReelSave saves the MP4 file Instagram serves for playback, with the audio track included, and doesn't re-compress it. That file isn't always the highest resolution Instagram has stored, and the resolution depends on how the Reel was uploaded, so we can't promise 1080p or 4K.",
+          "If you need a specific size for an edit, see [how to check the resolution of a downloaded Reel](/blog/download-hd-instagram-reels-without-watermark).",
           "If Instagram has muted or removed a song, the download will be silent too. [Saving Reels with music](/blog/save-instagram-reels-with-music) covers the audio side in more detail.",
         ],
       },
@@ -356,6 +526,7 @@ export const POSTS: BlogPost[] = [
       height: 630,
       alt: "Muted video on a phone, with seven Reel audio troubleshooting fixes.",
     },
+    youtubeVideoId: "oeQSoO4UNQI",
     intro:
       "If an Instagram Reel downloads without sound, first play the original Reel inside Instagram and then play the saved file in another video player. This tells you whether the problem is with the source video, the download or your device. Music licensing can also affect what Instagram includes in a downloaded file. You do not necessarily need to download the video again.",
     sections: [
